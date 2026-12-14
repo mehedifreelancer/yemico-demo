@@ -196,12 +196,15 @@ html {
 }
 
 @keyframes like-ring {
-  from {
+  0% {
     transform: scale(0.3);
     border-width: 12px;
     opacity: 1;
   }
-  to {
+  60% {
+    opacity: 0.9;
+  }
+  100% {
     transform: scale(1.7);
     border-width: 0;
     opacity: 0;
@@ -218,7 +221,7 @@ html {
   border-radius: 9999px;
   background: var(--c);
   opacity: 0;
-  animation: like-spark 0.65s cubic-bezier(0.15, 0.7, 0.3, 1) 0.08s forwards;
+  animation: like-spark 0.75s cubic-bezier(0.15, 0.7, 0.3, 1) 0.08s forwards;
 }
 
 .like-spark-sm {
@@ -229,11 +232,15 @@ html {
 
 @keyframes like-spark {
   0% {
-    transform: rotate(var(--a)) translateY(-6px) scale(1);
+    transform: rotate(var(--a)) translateY(-6px) scale(1.2);
+    opacity: 1;
+  }
+  65% {
+    transform: rotate(var(--a)) translateY(var(--d)) scale(1);
     opacity: 1;
   }
   100% {
-    transform: rotate(var(--a)) translateY(var(--d)) scale(0);
+    transform: rotate(var(--a)) translateY(calc(var(--d) - 4px)) scale(0);
     opacity: 0;
   }
 }
