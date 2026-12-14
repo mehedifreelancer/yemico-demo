@@ -1,1 +1,284 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* sob button e link (a tag) er moto hat-cursor; disabled hole na */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* ---------- glossy 3D look ---------- */
+
+/* button/pill er upore kacher moto chokchoke highlight + hover e shine */
+.gloss {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -3px 0 rgb(0 0 0 / 0.14),
+    0 10px 24px -10px rgb(0 0 0 / 0.45);
+}
+
+.gloss::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 52% 0;
+  border-radius: inherit;
+  background: linear-gradient(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.04));
+  pointer-events: none;
+  z-index: -1;
+}
+
+.gloss::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.gloss:hover::after {
+  transform: translateX(120%);
+}
+
+/* YEMICO logo: brand color er glossy, ektu uchu (extruded) lekha */
+.logo-3d {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand) 45%, white) 0%,
+    var(--brand) 52%,
+    color-mix(in srgb, var(--brand) 72%, black) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--brand) 60%, black))
+    drop-shadow(0 2px 0 color-mix(in srgb, var(--brand) 45%, black))
+    drop-shadow(0 7px 8px rgb(0 0 0 / 0.25));
+}
+
+/* chokchoke kacher bol (hero er background e bhese thake) */
+.orb {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgb(255 255 255 / 0.95) 0 7%,
+    color-mix(in srgb, var(--orb, var(--brand)) 55%, white) 18%,
+    var(--orb, var(--brand)) 55%,
+    color-mix(in srgb, var(--orb, var(--brand)) 60%, black) 100%
+  );
+  box-shadow:
+    inset -6px -10px 18px rgb(0 0 0 / 0.18),
+    0 18px 30px -12px rgb(0 0 0 / 0.35);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, var(--z, 0)) rotate(0);
+  }
+  50% {
+    transform: translate3d(0, -14px, var(--z, 0)) rotate(3deg);
+  }
+}
+
+.float {
+  animation: float var(--dur, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes hero-model-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+}
+
+.hero-model-in {
+  animation: hero-model-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1.1);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.6s ease-out both;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.drawer-in {
+  animation: drawer-in 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* theme swatcher er charpashe dheu (ripple) - 2 ta ring pala kore */
+@keyframes swatch-ripple {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--price, #4d8500) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+
+.swatch-ripple::before,
+.swatch-ripple::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: swatch-ripple 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.swatch-ripple::after {
+  animation-delay: 1.2s;
+}
+
+/* modal / bag panel */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.3);
+  }
+}
+
+.overlay-in {
+  animation: overlay-in 0.2s ease-out;
+}
+
+.modal-in {
+  animation: modal-in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1.1);
+}
+
+.badge-pop {
+  animation: badge-pop 0.4s ease-out;
+}
+
+/* ---------- heart like burst (FB/Twitter style) ---------- */
+.like-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 3px solid #f43f5e;
+  animation: like-ring 0.5s ease-out forwards;
+}
+
+@keyframes like-ring {
+  0% {
+    transform: scale(0.3);
+    border-width: 12px;
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    border-width: 0;
+    opacity: 0;
+  }
+}
+
+.like-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 9999px;
+  background: var(--c);
+  opacity: 0;
+  animation: like-spark 0.75s cubic-bezier(0.15, 0.7, 0.3, 1) 0.08s forwards;
+}
+
+.like-spark-sm {
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+}
+
+@keyframes like-spark {
+  0% {
+    transform: rotate(var(--a)) translateY(-6px) scale(1.2);
+    opacity: 1;
+  }
+  65% {
+    transform: rotate(var(--a)) translateY(var(--d)) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--a)) translateY(calc(var(--d) - 4px)) scale(0);
+    opacity: 0;
+  }
+}
+
+.like-pop {
+  animation: like-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.5);
+}
+
+@keyframes like-pop {
+  0% {
+    transform: scale(0.2);
+  }
+  55% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch-ripple::before,
+  .swatch-ripple::after,
+  .overlay-in,
+  .modal-in,
+  .badge-pop,
+  .float,
+  .hero-model-in,
+  .rise-in,
+  .drawer-in,
+  .like-pop {
+    animation: none;
+  }
+  .gloss::after,
+  .like-burst {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
