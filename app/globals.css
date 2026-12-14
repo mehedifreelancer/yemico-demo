@@ -261,6 +261,23 @@ html {
   }
 }
 
+/* hero r nicher scroll arrow: halka niche-upore lafay */
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-arrow {
+  animation: scroll-cue 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .swatch-ripple::before,
   .swatch-ripple::after,
@@ -271,7 +288,9 @@ html {
   .hero-model-in,
   .rise-in,
   .drawer-in,
-  .like-pop {
+  .like-pop,
+  .scroll-cue-arrow,
+  .animate-ping {
     animation: none;
   }
   .gloss::after,

@@ -47,7 +47,7 @@ export default function Hero() {
     <section
       id="top"
       aria-label="Featured"
-      className="mx-auto max-w-6xl scroll-mt-40"
+      className="relative mx-auto max-w-6xl scroll-mt-40"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
     >
@@ -63,7 +63,7 @@ export default function Hero() {
             aria-hidden
             className="absolute inset-0 -z-10 opacity-[0.35] [background-image:radial-gradient(color-mix(in_srgb,var(--title)_25%,transparent)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(90deg,black,transparent_70%)]"
           />
-          <span aria-hidden className="orb float absolute bottom-8 left-[44%] -z-10 h-10 w-10" style={cssVars({ "--orb": tint, "--dur": "7s" })} />
+          <span aria-hidden className="orb float absolute bottom-8 left-[44%] -z-10 hidden h-10 w-10 lg:block" style={cssVars({ "--orb": tint, "--dur": "7s" })} />
           <span aria-hidden className="orb float absolute bottom-10 left-6 -z-10 h-16 w-16 opacity-80" style={cssVars({ "--dur": "9s", "--delay": "-2s" })} />
           <span aria-hidden className="orb float absolute right-10 top-10 -z-10 h-6 w-6" style={cssVars({ "--orb": "#ffffff", "--dur": "5s" })} />
 
@@ -137,6 +137,20 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {/* hero r nicher kinar e chhoto lafano arrow: niche product card ase bujhay */}
+      <a
+        href="#products"
+        aria-label="Scroll down to products"
+        className="group absolute -bottom-7 left-1/2 z-10 h-14 w-14 -translate-x-1/2"
+      >
+        <span aria-hidden className="absolute inset-1 animate-ping rounded-full bg-[var(--brand)] opacity-40 [animation-duration:2.2s]" />
+        <span className="gloss relative grid h-full w-full place-items-center rounded-full border-4 border-[var(--page)] bg-[image:var(--btn)] text-[var(--btn-text)] transition group-hover:scale-110">
+          <svg viewBox="0 0 24 24" className="scroll-cue-arrow h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </a>
     </section>
   );
 }

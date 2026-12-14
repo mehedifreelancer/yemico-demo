@@ -30,8 +30,23 @@ function usePopover() {
 
 // ---------- icons ----------
 
-const Svg = ({ children, className = "h-5 w-5" }: { children: ReactNode; className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+const Svg = ({
+  children,
+  className = "h-5 w-5",
+}: {
+  children: ReactNode;
+  className?: string;
+}) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.9"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden
+  >
     {children}
   </svg>
 );
@@ -70,7 +85,13 @@ const GridIcon = () => (
 
 // ---------- shared bits ----------
 
-function ProductRow({ product, onPick }: { product: Product; onPick: () => void }) {
+function ProductRow({
+  product,
+  onPick,
+}: {
+  product: Product;
+  onPick: () => void;
+}) {
   return (
     <button
       type="button"
@@ -82,8 +103,12 @@ function ProductRow({ product, onPick }: { product: Product; onPick: () => void 
         style={{ ["--orb" as string]: product.tint ?? "#7fae4f" }}
         aria-hidden
       />
-      <span className="flex-1 text-sm font-semibold text-[var(--text)]">{product.name}</span>
-      <span className="text-xs font-bold text-[var(--price)]">{product.price} TK</span>
+      <span className="flex-1 text-sm font-semibold text-[var(--text)]">
+        {product.name}
+      </span>
+      <span className="text-xs font-bold text-[var(--price)]">
+        {product.price} TK
+      </span>
     </button>
   );
 }
@@ -91,7 +116,13 @@ function ProductRow({ product, onPick }: { product: Product; onPick: () => void 
 const panel =
   "modal-in absolute z-10 mt-2 rounded-3xl bg-[image:var(--frame)] p-[2px] shadow-2xl";
 
-function SearchBox({ onDone, autoFocus }: { onDone?: () => void; autoFocus?: boolean }) {
+function SearchBox({
+  onDone,
+  autoFocus,
+}: {
+  onDone?: () => void;
+  autoFocus?: boolean;
+}) {
   const { query, setQuery } = useShop();
   return (
     <form
@@ -219,21 +250,33 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className="overlay-in fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm md:hidden" onClick={onClose}>
+    <div
+      className="overlay-in fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm md:hidden"
+      onClick={onClose}
+    >
       <nav
         aria-label="Mobile"
         onClick={(e) => e.stopPropagation()}
         className="drawer-in absolute inset-y-0 right-0 flex w-[85%] max-w-sm flex-col gap-4 overflow-y-auto *:shrink-0 bg-[image:var(--card)] p-5 shadow-2xl"
       >
         <div className="flex items-center justify-between">
-          <span className="logo-3d text-3xl font-black tracking-tight">YEMICO</span>
-          <button type="button" onClick={onClose} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full bg-[var(--soft)] text-2xl text-[var(--title)]">
+          <span className="logo-3d text-3xl font-black tracking-tight">
+            YEMICO
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="grid h-10 w-10 place-items-center rounded-full bg-[var(--soft)] text-2xl text-[var(--title)]"
+          >
             ×
           </button>
         </div>
         <SearchBox onDone={onClose} />
         <div className="swatch-ripple relative flex items-center justify-between rounded-2xl border-2 border-[var(--line)] bg-[var(--control)] px-4 py-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Theme</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+            Theme
+          </span>
           <span className="flex gap-3">
             <ThemeSwatches row />
           </span>
@@ -241,14 +284,20 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
         <ul className="overflow-hidden rounded-2xl bg-[image:var(--nav)] text-[var(--nav-text)]">
           {NAV.map((label) => (
             <li key={label} className="border-b border-white/10 last:border-0">
-              <a href={label === "Shop" ? "#products" : "#top"} onClick={onClose} className="block px-4 py-3 text-sm font-semibold uppercase tracking-wide">
+              <a
+                href={label === "Shop" ? "#products" : "#top"}
+                onClick={onClose}
+                className="block px-4 py-3 text-sm font-semibold uppercase tracking-wide"
+              >
                 {label}
               </a>
             </li>
           ))}
         </ul>
         <div>
-          <p className="px-1 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Categories</p>
+          <p className="px-1 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+            Categories
+          </p>
           {products.map((p) => (
             <ProductRow
               key={p.id}
@@ -260,10 +309,15 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
             />
           ))}
         </div>
-        <a href={`tel:${PHONE.replace(/[\s-]/g, "")}`} className="mt-auto flex items-center gap-3 rounded-2xl bg-[var(--soft)] p-3 text-[var(--title)]">
+        <a
+          href={`tel:${PHONE.replace(/[\s-]/g, "")}`}
+          className="mt-auto flex items-center gap-3 rounded-2xl bg-[var(--soft)] p-3 text-[var(--title)]"
+        >
           <HeadsetIcon />
           <span className="text-sm">
-            <span className="block text-xs text-[var(--muted)]">Free Support</span>
+            <span className="block text-xs text-[var(--muted)]">
+              Free Support
+            </span>
             <b>{PHONE}</b>
           </span>
         </a>
@@ -293,21 +347,34 @@ export default function SiteHeader() {
           }`}
         />
 
-        <div className={`relative z-20 mx-auto flex max-w-7xl items-center gap-3 px-4 transition-[padding] md:gap-6 md:px-6 ${scrolled ? "py-2" : "py-3 md:py-4"}`}>
-          <a href="#top" className="shrink-0 leading-none" aria-label="Yemico home">
-            <span className="logo-3d block text-3xl font-black tracking-tight md:text-[2.6rem]">YEMICO</span>
+        <div
+          className={`relative z-20 mx-auto flex max-w-7xl items-center gap-3 px-4 transition-[padding] md:gap-6 md:px-6 ${scrolled ? "py-2" : "py-3 md:py-4"}`}
+        >
+          <a
+            href="#top"
+            className="shrink-0 leading-none"
+            aria-label="Yemico home"
+          >
+            <span className="logo-3d block text-3xl font-black tracking-tight md:text-[2.6rem]">
+              YEMICO
+            </span>
             <span className="hidden pl-0.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-[var(--muted)] lg:block">
               Safe organic food
             </span>
           </a>
 
-          <a href={`tel:${PHONE.replace(/[\s-]/g, "")}`} className="hidden shrink-0 items-center gap-3 xl:flex">
+          <a
+            href={`tel:${PHONE.replace(/[\s-]/g, "")}`}
+            className="hidden shrink-0 items-center gap-3 xl:flex"
+          >
             <span className="gloss grid h-11 w-11 place-items-center rounded-full bg-[var(--soft)] text-[var(--title)]">
               <HeadsetIcon />
             </span>
             <span className="text-xs leading-tight text-[var(--muted)]">
               Call us
-              <b className="block text-sm text-[var(--title)]">Free Support {PHONE}</b>
+              <b className="block text-sm text-[var(--title)]">
+                Free Support {PHONE}
+              </b>
             </span>
           </a>
 
@@ -330,7 +397,7 @@ export default function SiteHeader() {
         </div>
 
         {/* glossy nav bar */}
-        <nav aria-label="Main" className="relative z-10 hidden bg-[image:var(--nav)] text-[var(--nav-text)] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-1px_0_rgb(0_0_0/0.2)] md:block">
+        {/* <nav aria-label="Main" className="relative z-10 hidden bg-[image:var(--nav)] text-[var(--nav-text)] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-1px_0_rgb(0_0_0/0.2)] md:block">
           <div className="mx-auto flex max-w-7xl items-end gap-6 px-6 pt-1.5">
             <Categories />
             <ul className="flex flex-1 items-center gap-1 pb-1.5">
@@ -350,7 +417,7 @@ export default function SiteHeader() {
               <span aria-hidden>🔥</span> -20% Off This Week
             </span>
           </div>
-        </nav>
+        </nav> */}
       </header>
 
       {drawer && <MobileDrawer onClose={() => setDrawer(false)} />}
