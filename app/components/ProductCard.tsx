@@ -10,10 +10,12 @@ import {
   QtyStepper,
   StarBadge,
   serial,
+  tk,
   snapshot,
   stageBackground,
   type ModelViewerElement,
 } from "./ProductBits";
+import PhotoSpin from "./PhotoSpin";
 import { useShop } from "./Shop";
 
 export type { Product };
@@ -25,6 +27,8 @@ export default function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const viewer = useRef<ModelViewerElement>(null);
+  const photo = useRef<string | undefined>(undefined); // spin hole ekhon kon chobi
+  const unit = product.unit ?? "KG";
   const pressAt = useRef({ x: 0, y: 0 });
 
   // "Added" lekha ektu pore abar normal button hoye jay
@@ -36,7 +40,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   const addToBag = () => {
     const rect = stage.current!.getBoundingClientRect();
-    add(product, qty, { rect, image: snapshot(viewer.current) });
+    add(product, qty, { rect, image: product.spin ? photo.current : snapshot(viewer.current) });
     setAdded(true);
   };
 
@@ -74,7 +78,11 @@ export default function ProductCard({ product }: { product: Product }) {
           className="relative h-64 cursor-grab overflow-hidden rounded-3xl active:cursor-grabbing"
           style={{ background: stageBackground(product.tint) }}
         >
-          <ModelViewer product={product} viewerRef={viewer} />
+          {product.spin ? (
+            <PhotoSpin product={product} spin={product.spin} currentRef={photo} />
+          ) : (
+            <ModelViewer product={product} viewerRef={viewer} />
+          )}
 
           <button
             type="button"
@@ -103,10 +111,10 @@ export default function ProductCard({ product }: { product: Product }) {
 
         <div className="flex items-center justify-between gap-3 px-1 pt-1">
           <p className="whitespace-nowrap">
-            <span className="text-2xl font-bold text-[var(--price)]">{product.price} TK</span>
-            <span className="ml-1 text-xs text-[var(--muted)]">/ KG</span>
+            <span className="text-2xl font-bold text-[var(--price)]">{tk(product.price)} TK</span>
+            <span className="ml-1 text-xs text-[var(--muted)]">/ {unit}</span>
           </p>
-          <QtyStepper qty={qty} onChange={setQty} />
+          <QtyStepper qty={qty} onChange={setQty} unit={unit} />
         </div>
 
         <button
@@ -118,7 +126,7 @@ export default function ProductCard({ product }: { product: Product }) {
               : "gloss bg-[image:var(--btn)] text-[var(--btn-text)] hover:brightness-110"
           }`}
         >
-          {added ? "✓ Added to bag" : `Add to cart · ${product.price * qty} TK`}
+          {added ? "✓ Added to bag" : `Add to cart · ${tk(product.price * qty)} TK`}
         </button>
       </div>
     </article>

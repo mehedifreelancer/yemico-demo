@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Product } from "../data/products";
+import { tk } from "./ProductBits";
 import ProductQuickView from "./ProductQuickView";
 
 type CartItem = { product: Product; qty: number };
@@ -204,7 +205,7 @@ export function CartBag() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-label={`Shopping bag, ${count} KG, ${total} TK`}
+        aria-label={`Shopping bag, ${count} item${count === 1 ? "" : "s"}, ${tk(total)} TK`}
         className="relative flex items-center gap-2.5 rounded-2xl p-1 pr-1 transition hover:bg-[var(--soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--title)] sm:pr-3"
       >
         <span className="gloss grid h-11 w-11 place-items-center rounded-xl bg-[var(--brand)] text-[var(--brand-text)]">
@@ -212,7 +213,7 @@ export function CartBag() {
         </span>
         <span className="hidden text-left leading-tight sm:block">
           <span className="block text-[11px] text-[var(--muted)]">My cart</span>
-          <span className="text-sm font-bold tabular-nums text-[var(--title)]">{total} TK</span>
+          <span className="text-sm font-bold tabular-nums text-[var(--title)]">{tk(total)} TK</span>
         </span>
         {count > 0 && (
           <span
@@ -248,10 +249,10 @@ export function CartBag() {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold">{product.name}</span>
                         <span className="text-xs text-[var(--muted)]">
-                          {qty} KG × {product.price} TK
+                          {qty} {product.unit ?? "KG"} × {tk(product.price)} TK
                         </span>
                       </span>
-                      <span className="text-sm font-bold text-[var(--price)]">{qty * product.price} TK</span>
+                      <span className="text-sm font-bold text-[var(--price)]">{tk(qty * product.price)} TK</span>
                       <button
                         type="button"
                         onClick={() => remove(product.id)}
@@ -265,7 +266,7 @@ export function CartBag() {
                 </ul>
                 <div className="mt-3 flex items-center justify-between border-t border-[var(--line)] pt-3">
                   <span className="text-sm text-[var(--muted)]">Total</span>
-                  <span className="text-lg font-bold text-[var(--price)]">{total} TK</span>
+                  <span className="text-lg font-bold text-[var(--price)]">{tk(total)} TK</span>
                 </div>
               </>
             )}

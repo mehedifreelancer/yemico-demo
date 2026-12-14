@@ -348,9 +348,11 @@ const step =
 export function QtyStepper({
   qty,
   onChange,
+  unit = "KG",
 }: {
   qty: number;
   onChange: (q: number) => void;
+  unit?: string;
 }) {
   return (
     <div className="flex items-center rounded-full border border-[var(--line)] bg-[var(--control)] p-1">
@@ -367,7 +369,7 @@ export function QtyStepper({
         className="w-12 text-center text-sm font-semibold"
         aria-live="polite"
       >
-        {qty} KG
+        {qty} {unit}
       </span>
       <button
         type="button"
@@ -433,3 +435,6 @@ export function LikeButton({
     </button>
   );
 }
+
+// dam lekha: 4200000 -> "42,00,000" (Bangladesh er moto lakh/crore comma)
+export const tk = (n: number) => n.toLocaleString("en-IN");

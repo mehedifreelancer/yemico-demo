@@ -16,7 +16,26 @@ export type Product = {
   organic: boolean;
   description: string;
   tint?: string; // 3D view er pichoner halka abha
+  unit?: string; // "KG" (default), "pcs", "pair" ...
+  spin?: Spin; // thakle GLB er bodole ashol chobi diye 360 spin
 };
+
+// Ashol chobi (photo) diye 360 spin: product ke ghuriye tola N ta chobi.
+export type Spin = {
+  pattern: string; // chobir URL, {i} = 1, 2, 3 ...
+  total: number; // folder e mot koto ta chobi
+  use?: number; // koto ta dekhabo (beshi hole shoman bhage bachhai), default 36
+  cover?: boolean; // chobir nijer background (sky/studio) thakle pura jayga bhorbe
+  zoom?: number; // chobite faka jayga beshi hole ektu boro kore dekhao (1 = jemon ache)
+};
+
+// spin er jonno chobir URL list (beshi chobi thakle shoman bhabe bachhai kore)
+export function spinFrames({ pattern, total, use = 36 }: Spin) {
+  const n = Math.min(total, use);
+  return Array.from({ length: n }, (_, k) =>
+    pattern.replace("{i}", String(Math.floor((k * total) / n) + 1)),
+  );
+}
 
 const common = { minOrder: "1 KG", location: "Dhaka", organic: true };
 
@@ -143,3 +162,89 @@ export const products: Product[] = [
       "Peppery, tender watercress bunches, harvested at dawn from clean spring beds.",
   },
 ];
+
+// ---------- Real Photo tab: ashol chobi diye spin kora product ----------
+// Chobi: Scaleflex (Cloudimage 360 View) er public demo set; ?w=640 e choto kore ana.
+// Nijer product er jonno: turntable e 24-36 ta chobi tule pattern bodlao.
+const DEMO = "https://scaleflex.cloudimg.io/v7/demo";
+const gadget = { minOrder: "1 pcs", location: "Dhaka", organic: false, unit: "pcs", file: "" };
+
+export const spinProducts: Product[] = [
+  {
+    ...gadget,
+    id: 101,
+    name: "Running Sneaker",
+    price: 4500,
+    minOrder: "1 pair",
+    unit: "pair",
+    tint: "#84cc16",
+    listedAt: "2024-06-05 10:30:00",
+    certifiedBy: "farmer",
+    rating: 4,
+    description: "Lightweight running sneaker with a cushioned sole. Every angle here is a real studio photo.",
+    spin: { pattern: `${DEMO}/360-nike/nike-{i}.jpg?w=640`, total: 35 },
+  },
+  {
+    ...gadget,
+    id: 102,
+    name: "Wireless Earbuds",
+    price: 2800,
+    tint: "#38bdf8",
+    listedAt: "2024-06-05 09:05:12",
+    certifiedBy: "doctor",
+    rating: 5,
+    description: "True wireless earbuds with charging case. Spin it to see the case from every side.",
+    spin: { pattern: `${DEMO}/earbuds/{i}.jpg?w=640`, total: 233 },
+  },
+  {
+    ...gadget,
+    id: 103,
+    name: "Smartphone",
+    price: 32000,
+    tint: "#a855f7",
+    listedAt: "2024-06-04 18:40:27",
+    certifiedBy: "farmer",
+    rating: 4,
+    description: "Slim smartphone with a curved display. Photographed on a turntable for a true-to-life look.",
+    spin: { pattern: `${DEMO}/vivo-mobile/product-{i}.jpg?w=640`, total: 60 },
+  },
+  {
+    ...gadget,
+    id: 104,
+    name: "Motorcycle",
+    price: 285000,
+    tint: "#ef4444",
+    listedAt: "2024-06-04 12:15:09",
+    certifiedBy: "doctor",
+    rating: 4,
+    description: "Classic-style motorcycle. 16 real photos, so it turns in bigger steps.",
+    spin: { pattern: `${DEMO}/jawa-motorcycle/{i}.jpg?w=640`, total: 16, zoom: 1.6 },
+  },
+  {
+    ...gadget,
+    id: 105,
+    name: "City SUV",
+    price: 4200000,
+    tint: "#64748b",
+    listedAt: "2024-06-03 16:22:51",
+    certifiedBy: "farmer",
+    rating: 5,
+    description: "Compact SUV shot in a white studio, 24 angles around the car.",
+    spin: { pattern: `${DEMO}/geely-car/Okavango-3-{i}.jpg?w=640`, total: 24, zoom: 1.35 },
+  },
+  {
+    ...gadget,
+    id: 106,
+    name: "Hatchback Car",
+    price: 2650000,
+    tint: "#0f172a",
+    listedAt: "2024-06-02 11:48:33",
+    certifiedBy: "doctor",
+    rating: 4,
+    description: "Hatchback photographed in a dark studio. The photo keeps its own background.",
+    spin: { pattern: `${DEMO}/360-car/iris-{i}.jpeg?w=640`, total: 36, cover: true },
+  },
+];
+
+// header search / wishlist er jonno sob product ek sathe
+export const allProducts = [...products, ...spinProducts];

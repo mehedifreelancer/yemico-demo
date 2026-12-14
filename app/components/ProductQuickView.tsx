@@ -10,10 +10,12 @@ import {
   StarBadge,
   certifierLabel,
   serial,
+  tk,
   snapshot,
   stageBackground,
   type ModelViewerElement,
 } from "./ProductBits";
+import PhotoSpin from "./PhotoSpin";
 import { useShop } from "./Shop";
 
 // card/title e click korle ei modal khule: boro 3D view + details + add to cart
@@ -23,6 +25,8 @@ export default function ProductQuickView({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const viewer = useRef<ModelViewerElement>(null);
+  const photo = useRef<string | undefined>(undefined); // spin hole ekhon kon chobi
+  const unit = product.unit ?? "KG";
   const closeBtn = useRef<HTMLButtonElement>(null);
 
   // Esc = bondho, pichoner page scroll bondho, focus modal e
@@ -47,7 +51,7 @@ export default function ProductQuickView({ product }: { product: Product }) {
   }, [added]);
 
   const addToBag = () => {
-    add(product, qty, { rect: stage.current!.getBoundingClientRect(), image: snapshot(viewer.current) });
+    add(product, qty, { rect: stage.current!.getBoundingClientRect(), image: product.spin ? photo.current : snapshot(viewer.current) });
     setAdded(true);
   };
 
@@ -69,9 +73,13 @@ export default function ProductQuickView({ product }: { product: Product }) {
             className="relative h-80 cursor-grab overflow-hidden rounded-3xl active:cursor-grabbing md:h-[29rem]"
             style={{ background: stageBackground(product.tint) }}
           >
+            {product.spin ? (
+            <PhotoSpin product={product} spin={product.spin} currentRef={photo} />
+          ) : (
             <ModelViewer product={product} viewerRef={viewer} zoom />
+          )}
             <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0f7448]/80 px-3 py-1 text-xs text-white">
-              ↻ Drag to rotate · scroll / pinch to zoom
+              {product.spin ? "↻ Drag to rotate" : "↻ Drag to rotate · scroll / pinch to zoom"}
             </span>
           </div>
 
@@ -103,10 +111,10 @@ export default function ProductQuickView({ product }: { product: Product }) {
             <div className="mt-auto space-y-3 pt-2">
               <div className="flex items-center justify-between gap-3">
                 <p>
-                  <span className="text-3xl font-bold text-[var(--price)]">{product.price} TK</span>
-                  <span className="ml-1 text-sm text-[var(--muted)]">/ KG</span>
+                  <span className="text-3xl font-bold text-[var(--price)]">{tk(product.price)} TK</span>
+                  <span className="ml-1 text-sm text-[var(--muted)]">/ {unit}</span>
                 </p>
-                <QtyStepper qty={qty} onChange={setQty} />
+                <QtyStepper qty={qty} onChange={setQty} unit={unit} />
               </div>
               <button
                 type="button"
@@ -117,7 +125,7 @@ export default function ProductQuickView({ product }: { product: Product }) {
                     : "gloss bg-[image:var(--btn)] text-[var(--btn-text)] hover:brightness-110"
                 }`}
               >
-                {added ? "✓ Added to bag" : `Add to cart · ${product.price * qty} TK`}
+                {added ? "✓ Added to bag" : `Add to cart · ${tk(product.price * qty)} TK`}
               </button>
             </div>
           </div>

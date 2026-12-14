@@ -13,7 +13,7 @@ export default function Page() {
         {/* md+ e bame theme swatcher bhase, tai bame jayga; mobile e swatcher menu te */}
         <main className="space-y-12 px-4 pb-20 pt-6 md:pl-14 lg:px-6">
           <Hero />
-          <Features />
+          {/* <Features /> */}
           <ProductGrid />
         </main>
       </ShopProvider>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { products, type Product } from "../data/products";
+import { allProducts, products, type Product } from "../data/products";
+import { tk } from "./ProductBits";
 import { CartBag, useShop } from "./Shop";
 import { ThemeSwatches } from "./ThemeSwitcher";
 
@@ -107,7 +108,7 @@ function ProductRow({
         {product.name}
       </span>
       <span className="text-xs font-bold text-[var(--price)]">
-        {product.price} TK
+        {tk(product.price)} TK
       </span>
     </button>
   );
@@ -157,7 +158,7 @@ function SearchBox({
 function Wishlist() {
   const { liked, open } = useShop();
   const { open: isOpen, setOpen, ref: popRef } = usePopover();
-  const list = products.filter((p) => liked.includes(p.id));
+  const list = allProducts.filter((p) => liked.includes(p.id));
   return (
     <div ref={popRef} className="relative">
       <button
