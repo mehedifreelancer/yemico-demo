@@ -82,7 +82,7 @@ export const products: Product[] = [
     name: "Grapes",
     price: 260,
     file: "grapes.glb",
-    tint: "#900ce8",
+    tint: "#52e80cff",
     listedAt: "2024-06-02 10:33:27",
     certifiedBy: "doctor",
     rating: 4,
