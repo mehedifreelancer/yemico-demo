@@ -84,7 +84,8 @@ export default function ThemeSwitcher({ children }: { children: ReactNode }) {
       style={themes[theme].vars as CSSProperties}
       className="min-h-screen bg-[var(--page)] pl-12 transition-colors"
     >
-      <div className="fixed left-2 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-3 rounded-full bg-white p-2 shadow-lg">
+      {/* swatch-ripple: border theke dheu uthe, jate user er chokh pore */}
+      <div className="swatch-ripple fixed left-2 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-3 rounded-full border-2 border-[var(--line)] bg-white p-2 shadow-lg">
         {(Object.keys(themes) as ThemeName[]).map((name) => (
           <button
             key={name}
