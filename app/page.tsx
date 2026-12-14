@@ -1,18 +1,20 @@
-import ProductCard from "./components/ProductCard";
+import Features from "./components/Features";
+import Hero from "./components/Hero";
+import ProductGrid from "./components/ProductGrid";
 import ShopProvider from "./components/Shop";
+import SiteHeader from "./components/SiteHeader";
 import ThemeSwitcher from "./components/ThemeSwitcher";
-import { products } from "./data/products";
 
 export default function Page() {
   return (
     <ThemeSwitcher>
       <ShopProvider>
-        <main className="p-6 pt-24">
-          <div className="mx-auto grid max-w-6xl justify-items-center gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+        <SiteHeader />
+        {/* md+ e bame theme swatcher bhase, tai bame jayga; mobile e swatcher menu te */}
+        <main className="space-y-12 px-4 pb-20 pt-6 md:pl-14 lg:px-6">
+          <Hero />
+          <Features />
+          <ProductGrid />
         </main>
       </ShopProvider>
     </ThemeSwitcher>

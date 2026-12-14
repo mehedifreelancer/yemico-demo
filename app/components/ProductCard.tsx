@@ -5,6 +5,7 @@ import type { Product } from "../data/products";
 import {
   CertBadge,
   InfoPills,
+  LikeButton,
   ModelViewer,
   QtyStepper,
   StarBadge,
@@ -18,9 +19,9 @@ import { useShop } from "./Shop";
 export type { Product };
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { open, add } = useShop();
+  const { open, add, liked: likedIds, toggleLike } = useShop();
   const [qty, setQty] = useState(1);
-  const [liked, setLiked] = useState(false);
+  const liked = likedIds.includes(product.id);
   const [added, setAdded] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const viewer = useRef<ModelViewerElement>(null);
@@ -88,18 +89,11 @@ export default function ProductCard({ product }: { product: Product }) {
               <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
             </svg>
           </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLiked(!liked);
-            }}
-            aria-pressed={liked}
-            aria-label="Wishlist"
-            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/80 text-xl text-stone-500 backdrop-blur transition hover:scale-110 aria-pressed:text-rose-500"
-          >
-            {liked ? "♥" : "♡"}
-          </button>
+          <LikeButton
+            liked={liked}
+            onToggle={() => toggleLike(product.id)}
+            className="absolute right-3 top-3"
+          />
           <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0f7448]/80 px-3 py-1 text-xs text-white transition group-hover:opacity-0">
             ↻ Drag to rotate · tap to open
           </span>
@@ -121,7 +115,7 @@ export default function ProductCard({ product }: { product: Product }) {
           className={`h-12 w-full rounded-full text-sm font-semibold transition active:scale-95 ${
             added
               ? "bg-[var(--soft)] text-[var(--title)]"
-              : "bg-[image:var(--btn)] text-[var(--btn-text)] shadow-lg hover:brightness-110"
+              : "gloss bg-[image:var(--btn)] text-[var(--btn-text)] hover:brightness-110"
           }`}
         >
           {added ? "✓ Added to bag" : `Add to cart · ${product.price * qty} TK`}

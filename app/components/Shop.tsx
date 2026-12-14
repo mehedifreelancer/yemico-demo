@@ -24,6 +24,14 @@ type Shop = {
   remove: (id: number) => void;
   open: (product: Product) => void;
   close: () => void;
+  // header er search box product list filter kore
+  query: string;
+  setQuery: (q: string) => void;
+  // wishlist (header e count dekhay)
+  liked: number[];
+  toggleLike: (id: number) => void;
+  // header er bag button; fly animation eikhane ese name
+  bagRef: React.RefObject<HTMLButtonElement | null>;
 };
 
 const ShopContext = createContext<Shop | null>(null);
@@ -96,6 +104,8 @@ function flyToBag(product: Product, qty: number, from: FlySource, bag: HTMLEleme
 export default function ShopProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [active, setActive] = useState<Product | null>(null);
+  const [query, setQuery] = useState("");
+  const [liked, setLiked] = useState<number[]>([]);
   const bagRef = useRef<HTMLButtonElement>(null);
 
   const put = useCallback((product: Product, qty: number) => {
@@ -136,16 +146,20 @@ export default function ShopProvider({ children }: { children: ReactNode }) {
     [],
   );
   const close = useCallback(() => setActive(null), []);
+  const toggleLike = useCallback(
+    (id: number) =>
+      setLiked((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id])),
+    [],
+  );
 
   const shop = useMemo<Shop>(
-    () => ({ items, add, remove, open: setActive, close }),
-    [items, add, remove, close],
+    () => ({ items, add, remove, open: setActive, close, query, setQuery, liked, toggleLike, bagRef }),
+    [items, add, remove, close, query, liked, toggleLike],
   );
 
   return (
     <ShopContext.Provider value={shop}>
       {children}
-      <CartBag bagRef={bagRef} />
       {active && <ProductQuickView key={active.id} product={active} />}
     </ShopContext.Provider>
   );
@@ -160,8 +174,9 @@ function BagIcon() {
   );
 }
 
-function CartBag({ bagRef }: { bagRef: React.RefObject<HTMLButtonElement | null> }) {
-  const { items, remove } = useShop();
+// header e thake: glossy bag pill (count + total), click e bag panel
+export function CartBag() {
+  const { items, remove, bagRef } = useShop();
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const count = items.reduce((n, i) => n + i.qty, 0);
@@ -183,20 +198,26 @@ function CartBag({ bagRef }: { bagRef: React.RefObject<HTMLButtonElement | null>
   }, [open]);
 
   return (
-    <div className="fixed right-4 top-4 z-50">
+    <div className="relative">
       <button
         ref={bagRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-label={`Shopping bag, ${count} KG`}
-        className="relative grid h-14 w-14 place-items-center rounded-2xl bg-[image:var(--btn)] text-[var(--btn-text)] shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--title)]"
+        aria-label={`Shopping bag, ${count} KG, ${total} TK`}
+        className="relative flex items-center gap-2.5 rounded-2xl p-1 pr-1 transition hover:bg-[var(--soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--title)] sm:pr-3"
       >
-        <BagIcon />
+        <span className="gloss grid h-11 w-11 place-items-center rounded-xl bg-[var(--brand)] text-[var(--brand-text)]">
+          <BagIcon />
+        </span>
+        <span className="hidden text-left leading-tight sm:block">
+          <span className="block text-[11px] text-[var(--muted)]">My cart</span>
+          <span className="text-sm font-bold tabular-nums text-[var(--title)]">{total} TK</span>
+        </span>
         {count > 0 && (
           <span
             key={count}
-            className="badge-pop absolute -right-2 -top-2 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-rose-500 px-1 text-xs font-bold text-white"
+            className="badge-pop absolute -top-1 left-8 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-rose-500 px-1 text-xs font-bold text-white shadow"
           >
             {count}
           </span>
@@ -206,7 +227,7 @@ function CartBag({ bagRef }: { bagRef: React.RefObject<HTMLButtonElement | null>
       {open && (
         <div
           ref={panel}
-          className="modal-in absolute right-0 mt-3 w-80 rounded-3xl bg-[image:var(--frame)] p-[2px] shadow-2xl"
+          className="modal-in absolute right-0 z-30 mt-3 w-80 rounded-3xl bg-[image:var(--frame)] p-[2px] shadow-2xl"
         >
           <div className="rounded-[1.4rem] bg-[image:var(--card)] p-4 text-[var(--text)]">
             <p className="mb-3 font-bold text-[var(--title)]">Your bag</p>

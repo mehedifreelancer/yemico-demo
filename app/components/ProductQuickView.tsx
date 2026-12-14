@@ -53,7 +53,7 @@ export default function ProductQuickView({ product }: { product: Product }) {
 
   return (
     <div
-      className="overlay-in fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/55 px-4 pb-6 pt-24 backdrop-blur-sm sm:items-center sm:p-6"
+      className="overlay-in fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/55 px-4 pb-6 pt-24 backdrop-blur-sm sm:px-6 md:pt-36"
       onClick={close}
     >
       <div
@@ -61,7 +61,7 @@ export default function ProductQuickView({ product }: { product: Product }) {
         aria-modal="true"
         aria-labelledby="quick-view-title"
         onClick={(e) => e.stopPropagation()}
-        className="modal-in relative w-full max-w-4xl rounded-[2rem] bg-[image:var(--frame)] p-[3px] text-[var(--text)] shadow-2xl"
+        className="modal-in relative my-auto w-full max-w-4xl rounded-[2rem] bg-[image:var(--frame)] p-[3px] text-[var(--text)] shadow-2xl"
       >
         <div className="grid gap-5 rounded-[1.85rem] bg-[image:var(--card)] p-4 md:grid-cols-[1.15fr_1fr] md:p-5">
           <div
@@ -114,7 +114,7 @@ export default function ProductQuickView({ product }: { product: Product }) {
                 className={`h-12 w-full rounded-full text-sm font-semibold transition active:scale-95 ${
                   added
                     ? "bg-[var(--soft)] text-[var(--title)]"
-                    : "bg-[image:var(--btn)] text-[var(--btn-text)] shadow-lg hover:brightness-110"
+                    : "gloss bg-[image:var(--btn)] text-[var(--btn-text)] hover:brightness-110"
                 }`}
               >
                 {added ? "✓ Added to bag" : `Add to cart · ${product.price * qty} TK`}

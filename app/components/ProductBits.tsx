@@ -43,10 +43,12 @@ export function ModelViewer({
   product,
   viewerRef,
   zoom = false,
+  eager = false,
 }: {
   product: Product;
   viewerRef: RefObject<ModelViewerElement | null>;
   zoom?: boolean;
+  eager?: boolean; // hero r moto upore thakle sathe sathe load
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -73,7 +75,7 @@ export function ModelViewer({
         touch-action="pan-y"
         interaction-prompt="none"
         shadow-intensity="1"
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
         style={{
           width: "100%",
           height: "100%",
@@ -380,3 +382,54 @@ export function QtyStepper({
 }
 
 export const serial = (id: number) => String(id).padStart(5, "0");
+
+// ---------- like (heart) button: like dile FB/Twitter er moto spark burst ----------
+
+const SPARK_COLORS = ["#f43f5e", "#f59e0b", "#38bdf8", "#84cc16", "#ec4899", "#a855f7", "#f97316", "#22c55e"];
+
+export function LikeButton({
+  liked,
+  onToggle,
+  className = "relative", // position (absolute/relative) bahire theke dao
+}: {
+  liked: boolean;
+  onToggle: () => void;
+  className?: string;
+}) {
+  const [burst, setBurst] = useState(0);
+
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        if (!liked) setBurst((b) => b + 1); // shudhu like korle burst, unlike e na
+        onToggle();
+      }}
+      aria-pressed={liked}
+      aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
+      className={`grid h-10 w-10 place-items-center rounded-full bg-white/80 text-stone-500 backdrop-blur transition hover:scale-110 aria-pressed:text-rose-500 ${className}`}
+    >
+      {burst > 0 && (
+        <span key={burst} aria-hidden className="like-burst pointer-events-none absolute inset-0">
+          <span className="like-ring" />
+          {SPARK_COLORS.map((c, i) => (
+            <span key={i}>
+              <span className="like-spark" style={{ ["--a" as string]: `${i * 45}deg`, ["--c" as string]: c, ["--d" as string]: "-30px" }} />
+              <span className="like-spark like-spark-sm" style={{ ["--a" as string]: `${i * 45 + 16}deg`, ["--c" as string]: SPARK_COLORS[(i + 3) % 8], ["--d" as string]: "-22px" }} />
+            </span>
+          ))}
+        </span>
+      )}
+      <svg key={liked ? `on-${burst}` : "off"} viewBox="0 0 24 24" className={`h-5 w-5 ${liked ? "like-pop" : ""}`} aria-hidden>
+        <path
+          d="M12 20.5s-8-4.9-8-11A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 2.9c0 6.1-8 11-8 11Z"
+          fill={liked ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+  );
+}
