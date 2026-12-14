@@ -284,26 +284,6 @@ export default function SiteHeader() {
 
   return (
     <>
-      {/* chhoto top bar (scroll e chole jay) */}
-      <div className="hidden border-b border-[var(--line)] bg-[var(--control)] text-xs text-[var(--muted)] md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5">
-          <label className="flex items-center gap-1.5">
-            <span aria-hidden>🌐</span>
-            <select aria-label="Language" className="cursor-pointer bg-transparent outline-none">
-              <option>English</option>
-              <option>বাংলা</option>
-            </select>
-          </label>
-          <nav aria-label="Account" className="flex gap-5">
-            {["My account", "Cart", "Wishlist", "Checkout"].map((l) => (
-              <a key={l} href="#top" className="transition hover:text-[var(--title)]">
-                {l}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </div>
-
       <header className="sticky top-0 z-50">
         {/* kacher (glass) background alada layer e, jate bag er fixed animation thik thake */}
         <div
