@@ -20,7 +20,8 @@ import { useShop } from "./Shop";
 
 export type { Product };
 
-export default function ProductCard({ product }: { product: Product }) {
+// sharp = true hole card er sob kona dharalo (border-radius nai), baki shob same
+export default function ProductCard({ product, sharp = false }: { product: Product; sharp?: boolean }) {
   const { open, add, liked: likedIds, toggleLike } = useShop();
   const [qty, setQty] = useState(1);
   const liked = likedIds.includes(product.id);
@@ -47,17 +48,17 @@ export default function ProductCard({ product }: { product: Product }) {
   // drag kore ghurale modal khulbe na, shudhu click/tap e khulbe
   const onStageClick = (e: React.MouseEvent) => {
     const moved = Math.hypot(e.clientX - pressAt.current.x, e.clientY - pressAt.current.y);
-    if (moved < 6) open(product);
+    if (moved < 6) open(product, { sharp });
   };
 
   return (
-    <article className="group w-full max-w-sm rounded-[2rem] bg-[image:var(--frame)] p-[2px] text-[var(--text)] shadow-[0_10px_40px_-15px_rgb(0_0_0/0.2)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_50px_-15px_rgb(15_116_72/0.45)]">
+    <article className={`group w-full max-w-sm ${sharp ? "sharp-corners" : ""} rounded-[2rem] bg-[image:var(--frame)] p-[2px] text-[var(--text)] shadow-[0_10px_40px_-15px_rgb(0_0_0/0.2)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_50px_-15px_rgb(15_116_72/0.45)]`}>
       <div className="space-y-3 rounded-[1.9rem] bg-[image:var(--card)] p-3">
         <header className="grid grid-cols-[3.75rem_1fr_3.75rem] items-stretch gap-2">
           <CertBadge by={product.certifiedBy} />
           <button
             type="button"
-            onClick={() => open(product)}
+            onClick={() => open(product, { sharp })}
             className="flex flex-col overflow-hidden rounded-xl bg-[var(--control)] text-center shadow-sm transition hover:ring-2 hover:ring-[var(--line)] focus-visible:outline-2 focus-visible:outline-[var(--title)]"
           >
             <span className="flex flex-1 items-center justify-center px-2 py-1.5 text-lg font-bold leading-tight text-[var(--title)]">
@@ -88,7 +89,7 @@ export default function ProductCard({ product }: { product: Product }) {
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              open(product);
+              open(product, { sharp });
             }}
             aria-label={`Open ${product.name} in 3D view`}
             className="absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/80 text-stone-600 backdrop-blur transition hover:scale-110"

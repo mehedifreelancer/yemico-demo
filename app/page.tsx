@@ -1,6 +1,7 @@
 import Features from "./components/Features";
 import Hero from "./components/Hero";
 import ProductGrid from "./components/ProductGrid";
+import SharpCards from "./components/SharpCards";
 import ShopProvider from "./components/Shop";
 import SiteHeader from "./components/SiteHeader";
 import ThemeSwitcher from "./components/ThemeSwitcher";
@@ -15,6 +16,7 @@ export default function Page() {
           <Hero />
           {/* <Features /> */}
           <ProductGrid />
+          <SharpCards />
         </main>
       </ShopProvider>
     </ThemeSwitcher>

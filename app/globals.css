@@ -278,6 +278,13 @@ html {
   animation: scroll-cue 1.6s ease-in-out infinite;
 }
 
+/* sharp card: card er bhitorer sob kona dharalo (border-radius 0).
+   like animation er gol ring/spark kona na, tai ogula baad */
+.sharp-corners,
+.sharp-corners *:not(.like-burst, .like-burst *) {
+  border-radius: 0 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .swatch-ripple::before,
   .swatch-ripple::after,

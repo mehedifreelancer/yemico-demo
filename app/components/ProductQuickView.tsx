@@ -19,7 +19,8 @@ import PhotoSpin from "./PhotoSpin";
 import { useShop } from "./Shop";
 
 // card/title e click korle ei modal khule: boro 3D view + details + add to cart
-export default function ProductQuickView({ product }: { product: Product }) {
+// sharp = sharp card theke khola hoyeche -> modal er kona-o dharalo
+export default function ProductQuickView({ product, sharp = false }: { product: Product; sharp?: boolean }) {
   const { close, add } = useShop();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -65,7 +66,7 @@ export default function ProductQuickView({ product }: { product: Product }) {
         aria-modal="true"
         aria-labelledby="quick-view-title"
         onClick={(e) => e.stopPropagation()}
-        className="modal-in relative my-auto w-full max-w-4xl rounded-[2rem] bg-[image:var(--frame)] p-[3px] text-[var(--text)] shadow-2xl"
+        className={`modal-in relative my-auto w-full max-w-4xl ${sharp ? "sharp-corners" : ""} rounded-[2rem] bg-[image:var(--frame)] p-[3px] text-[var(--text)] shadow-2xl`}
       >
         <div className="grid gap-5 rounded-[1.85rem] bg-[image:var(--card)] p-4 md:grid-cols-[1.15fr_1fr] md:p-5">
           <div

@@ -23,7 +23,8 @@ type Shop = {
   items: CartItem[];
   add: (product: Product, qty: number, from?: FlySource) => void;
   remove: (id: number) => void;
-  open: (product: Product) => void;
+  // sharp card theke khulle modal-o sharp hoy
+  open: (product: Product, opts?: { sharp?: boolean }) => void;
   close: () => void;
   // header er search box product list filter kore
   query: string;
@@ -104,7 +105,7 @@ function flyToBag(product: Product, qty: number, from: FlySource, bag: HTMLEleme
 
 export default function ShopProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [active, setActive] = useState<Product | null>(null);
+  const [active, setActive] = useState<{ product: Product; sharp: boolean } | null>(null);
   const [query, setQuery] = useState("");
   const [liked, setLiked] = useState<number[]>([]);
   const bagRef = useRef<HTMLButtonElement>(null);
@@ -147,6 +148,10 @@ export default function ShopProvider({ children }: { children: ReactNode }) {
     [],
   );
   const close = useCallback(() => setActive(null), []);
+  const open = useCallback(
+    (product: Product, opts?: { sharp?: boolean }) => setActive({ product, sharp: !!opts?.sharp }),
+    [],
+  );
   const toggleLike = useCallback(
     (id: number) =>
       setLiked((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id])),
@@ -154,14 +159,14 @@ export default function ShopProvider({ children }: { children: ReactNode }) {
   );
 
   const shop = useMemo<Shop>(
-    () => ({ items, add, remove, open: setActive, close, query, setQuery, liked, toggleLike, bagRef }),
-    [items, add, remove, close, query, liked, toggleLike],
+    () => ({ items, add, remove, open, close, query, setQuery, liked, toggleLike, bagRef }),
+    [items, add, remove, open, close, query, liked, toggleLike],
   );
 
   return (
     <ShopContext.Provider value={shop}>
       {children}
-      {active && <ProductQuickView key={active.id} product={active} />}
+      {active && <ProductQuickView key={active.product.id} product={active.product} sharp={active.sharp} />}
     </ShopContext.Provider>
   );
 }
